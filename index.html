@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f5">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#fff0f5" name="theme-color"/>
 <title>Happy Birthday Yara 💗</title>
 <style>
 :root{--pink:#e94f89;--deep:#8b3158;--cream:#fff8fb;--rose:#ffd8e7;}
@@ -68,24 +69,36 @@ footer{text-align:center;padding:35px 15px 50px;font:14px Arial,sans-serif;color
 .music-toggle{font:14px Arial,sans-serif}
 @keyframes memoryIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
+
+/* Corrected layout: photo controls live below photos; video controls live below videos. */
+#photoGallery{display:flex;justify-content:center;align-items:center;min-height:340px}
+#photoGallery .memory-card{display:none;width:min(100%,520px);margin:0 auto}
+#photoGallery .memory-card.active-memory{display:block;animation:memoryIn .45s ease}
+#photoGallery .memory-card img{height:min(62vh,520px);object-fit:contain;border-radius:20px;background:#f8dce8}
+.video-section{margin:32px auto 12px;text-align:center}
+.video-section h3{font-size:clamp(23px,4vw,32px);color:var(--pink);margin:18px 0}
+#videoGallery{display:flex;justify-content:center;align-items:center;min-height:180px}
+#videoGallery .video-card{display:none!important;width:min(100%,620px);margin:0 auto}
+#videoGallery .video-card.active-video{display:block!important;animation:memoryIn .45s ease}
+#videoGallery video{width:100%;max-height:62vh;border-radius:20px;background:#170b12}
+#photoControls,#videoControls{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px auto 28px;flex-wrap:wrap}
+#photoControls button,#videoControls button{border:0;border-radius:999px;background:#e94f89;color:#fff;padding:12px 20px;cursor:pointer;box-shadow:0 5px 16px #e94f8940}
 </style>
 </head>
 <body>
-<audio id="birthdayMusic" src="media/birthday-music.mp3" loop preload="auto" autoplay></audio>
-
+<audio autoplay="" id="birthdayMusic" loop="" playsinline="" preload="auto" src="media/birthday-music.mp3"></audio>
 <header class="hero">
-  <div class="tag">A little website made with lots of love</div>
-  <div class="cake">🎂</div>
-  <h1>Happy Birthday<br>Yara! 💗</h1>
-  <p>To my favourite person, my pagal friend, and a part of my best memories. Today is all about you! 🥹</p>
-  <button class="btn" onclick="goToStep(1)">Start the birthday madness 😂💌</button>
-  <div style="font-size:30px;margin-top:25px">🎈 ✨ 💝 ✨ 🎈</div>
+<div class="tag">A little website made with lots of love</div>
+<div class="cake">🎂</div>
+<h1>Happy Birthday<br/>Yara! 💗</h1>
+<p>To my favourite person, my pagal friend, and a part of my best memories. Today is all about you! 🥹</p>
+<button class="btn" onclick="startBirthdayMusic(); goToStep(1)">Start the birthday madness 😂💌</button>
+<div style="font-size:30px;margin-top:25px">🎈 ✨ 💝 ✨ 🎈</div>
 </header>
-
-<section id="message" class="step-section">
-  <div class="step-count">Step 1 of 3 · Emotional damage incoming 😂</div><h2 class="section-title">A little message for you 💌</h2>
-  <p class="sub">Six years of friendship, countless memories and still so much more to come.</p>
-  <div class="note line-list">
+<section class="step-section" id="message">
+<div class="step-count">Step 1 of 3 · Emotional damage incoming 😂</div><h2 class="section-title">A little message for you 💌</h2>
+<p class="sub">Six years of friendship, countless memories and still so much more to come.</p>
+<div class="note line-list">
 <strong>Happy Birthday Yaraaaa 🎉🎉🎂🎂💝💝❤️❤️</strong>
 
 Yar Allah tumhary naseeb bohat achy kry, tumhari life ma hamesha khushiyan hon, jo jo tum chahti ho Allah tumhyn us sa b zyada dy aur tum hamesha aisy hi hansti muskurati rho. Ameen ❤️🥹🤲🏻✨
@@ -102,163 +115,135 @@ Aur han thank you so much meri life ma itni achi friend ban kar rehny k lia. �
 
 Love you yarrr, stay blessed and happy always. 🥰🫂💗🎂🎉💝
   </div>
-  <div class="slideshow-controls" id="photoControls">
-    <button type="button" onclick="changePhoto(-1)">← Previous</button>
-    <span class="slide-count" id="photoCount">1 / 16</span>
-    <button type="button" onclick="changePhoto(1)">Next →</button>
-  </div>
-  <p class="step-note">Abhi rona allowed hai, lekin makeup kharab na karna. 😂</p>
-  <div class="step-nav"><button class="btn" onclick="goToStep(2)">Next: Memories dekho 📸</button></div>
+
+<p class="step-note">Abhi rona allowed hai, lekin makeup kharab na karna. 😂</p>
+<div class="step-nav"><button class="btn" onclick="goToStep(2)">Next: Memories dekho 📸</button></div>
 </section>
-
-<section id="memories" class="step-section">
-  <div class="step-count">Step 2 of 3 · Evidence of our pagalpan 🤣</div><h2 class="section-title">Our Memory Lane 📸</h2>
-  <p class="sub">From little Yara's childhood to all the moments worth keeping forever. Every picture and clip is a little memory. 💗</p>
-  <div class="filters">
-    <button class="active" onclick="filterCards('All',this)">All Memories</button>
-    <button onclick="filterCards('Childhood',this)">Childhood 🎀</button>
-    <button onclick="filterCards('Yara',this)">Yara 💕</button>
-    <button onclick="filterCards('Together',this)">Us Together 🫶</button>
-  </div>
-  <div class="gallery">
-    <article class="memory-card" data-group="Childhood">
-      <img src="media/childhood-01.jpeg" alt="Little Yara 🥹" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Little Yara 🥹</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-03.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-04.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-05.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-06.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-07.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-08.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-09.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-10.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Yara">
-      <img src="media/solo-11.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Yara's lovely moments ✨</p>
-    </article>
-<article class="memory-card" data-group="Together">
-      <img src="media/together-01.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Our friendship memories 💗</p>
-    </article>
-<article class="memory-card" data-group="Together">
-      <img src="media/together-02.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Our friendship memories 💗</p>
-    </article>
-<article class="memory-card" data-group="Together">
-      <img src="media/together-03.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Our friendship memories 💗</p>
-    </article>
-<article class="memory-card" data-group="Together">
-      <img src="media/together-04.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Our friendship memories 💗</p>
-    </article>
-<article class="memory-card" data-group="Together">
-      <img src="media/together-05.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Our friendship memories 💗</p>
-    </article>
-<article class="memory-card" data-group="Together">
-      <img src="media/together-06.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
-      <p>Our friendship memories 💗</p>
-    </article>
-<article class="memory-card video-card" data-group="Yara">
-      <video controls preload="metadata" playsinline>
-        <source src="media/solo-video-01.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p>A little memory to replay 💕</p>
-    </article>
-<article class="memory-card video-card" data-group="Yara">
-      <video controls preload="metadata" playsinline>
-        <source src="media/solo-video-02.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p>A little memory to replay 💕</p>
-    </article>
-<article class="memory-card video-card" data-group="Yara">
-      <video controls preload="metadata" playsinline>
-        <source src="media/solo-video-03.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p>A little memory to replay 💕</p>
-    </article>
-<article class="memory-card video-card" data-group="Yara">
-      <video controls preload="metadata" playsinline>
-        <source src="media/solo-video-04.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p>A little memory to replay 💕</p>
-    </article>
-<article class="memory-card video-card" data-group="Together">
-      <video controls preload="metadata" playsinline>
-        <source src="media/together-video-01.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p>Our special moments 🎥</p>
-    </article>
-<article class="memory-card video-card" data-group="Together">
-      <video controls preload="metadata" playsinline>
-        <source src="media/together-video-02.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p>Our special moments 🎥</p>
-    </article>
-  </div>
-  <div class="video-controls" id="videoControls">
-    <button type="button" onclick="changeVideo(-1)">← Previous Video</button>
-    <span class="slide-count" id="videoCount">1 / 6</span>
-    <button type="button" onclick="changeVideo(1)">Next Video →</button>
-  </div>
-  <p class="step-note">Itni cute pictures dekh kar ab attitude kam karna. 😭💗</p>
-  <div class="step-nav"><button class="btn" onclick="goToStep(3)">Last surprise kholo 🎁</button></div>
-</section>
-
-<section class="step-section" id="last-step">
-  <div class="step-count">Step 3 of 3 · Final level unlocked 🏆</div>
-  <div class="surprise">
-    <h2 class="section-title">One last surprise 🎁</h2>
-    <p class="sub">Because one birthday wish is never enough!</p>
-    <button class="btn" onclick="revealSecret()">Tap for a little more love 💗</button>
-    <div id="secret">
-      <h2 style="color:var(--pink)">6 Years & Forever to Go! 🥹❤️</h2>
-      <p>Yar abhi to bohat sari memories banana baqi hn. Hamesha meri aisi hi pagal friend rehna. Love you loads! 🎂💝</p>
-      <div style="font-size:38px;margin-top:12px">🎉🎂💗🥰🎈</div>
-    </div>
-  </div>
-</section>
-
-<p class="step-note">P.S. Website khatam ho sakti hai, meri tang karna nahi. 😂❤️</p>
-<footer>Made with love, just for Yara 💗<br>Six years of friendship and counting...</footer>
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="close" aria-label="Close">&times;</button>
-  <img id="lightbox-img" alt="Memory photo">
+<section class="step-section" id="memories">
+<div class="step-count">Step 2 of 3 · Evidence of our pagalpan 🤣</div><h2 class="section-title">Our Memory Lane 📸</h2>
+<p class="sub">From little Yara's childhood to all the moments worth keeping forever. Every picture and clip is a little memory. 💗</p>
+<div class="filters">
+<button class="active" onclick="filterCards('All',this)">All Memories</button>
+<button onclick="filterCards('Childhood',this)">Childhood 🎀</button>
+<button onclick="filterCards('Yara',this)">Yara 💕</button>
+<button onclick="filterCards('Together',this)">Us Together 🫶</button>
 </div>
+<div class="gallery" id="photoGallery"><article class="memory-card" data-group="Childhood">
+<img alt="Little Yara 🥹" loading="lazy" onclick="openLightbox(this.src)" src="media/childhood-01.jpeg"/>
+<p>Little Yara 🥹</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-03.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-04.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-05.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-06.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-07.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-08.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-09.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-10.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Yara">
+<img alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)" src="media/solo-11.jpeg"/>
+<p>Yara's lovely moments ✨</p>
+</article><article class="memory-card" data-group="Together">
+<img alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)" src="media/together-01.jpeg"/>
+<p>Our friendship memories 💗</p>
+</article><article class="memory-card" data-group="Together">
+<img alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)" src="media/together-02.jpeg"/>
+<p>Our friendship memories 💗</p>
+</article><article class="memory-card" data-group="Together">
+<img alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)" src="media/together-03.jpeg"/>
+<p>Our friendship memories 💗</p>
+</article><article class="memory-card" data-group="Together">
+<img alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)" src="media/together-04.jpeg"/>
+<p>Our friendship memories 💗</p>
+</article><article class="memory-card" data-group="Together">
+<img alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)" src="media/together-05.jpeg"/>
+<p>Our friendship memories 💗</p>
+</article><article class="memory-card" data-group="Together">
+<img alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)" src="media/together-06.jpeg"/>
+<p>Our friendship memories 💗</p>
+</article></div><div class="slideshow-controls" id="photoControls">
+<button onclick="changePhoto(-1)" type="button">← Previous</button>
+<span class="slide-count" id="photoCount">1 / 16</span>
+<button onclick="changePhoto(1)" type="button">Next →</button>
+</div><div class="video-section"><h3>Our Little Video Memories 🎥</h3><div class="video-gallery" id="videoGallery"><article class="memory-card video-card" data-group="Yara">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/solo-video-01.mp4" type="video/mp4"/>
+        Your browser does not support this video.
+      </video>
+<p>A little memory to replay 💕</p>
+</article><article class="memory-card video-card" data-group="Yara">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/solo-video-02.mp4" type="video/mp4"/>
+        Your browser does not support this video.
+      </video>
+<p>A little memory to replay 💕</p>
+</article><article class="memory-card video-card" data-group="Yara">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/solo-video-03.mp4" type="video/mp4"/>
+        Your browser does not support this video.
+      </video>
+<p>A little memory to replay 💕</p>
+</article><article class="memory-card video-card" data-group="Yara">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/solo-video-04.mp4" type="video/mp4"/>
+        Your browser does not support this video.
+      </video>
+<p>A little memory to replay 💕</p>
+</article><article class="memory-card video-card" data-group="Together">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/together-video-01.mp4" type="video/mp4"/>
+        Your browser does not support this video.
+      </video>
+<p>Our special moments 🎥</p>
+</article><article class="memory-card video-card" data-group="Together">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/together-video-02.mp4" type="video/mp4"/>
+        Your browser does not support this video.
+      </video>
+<p>Our special moments 🎥</p>
+</article></div><div class="video-controls" id="videoControls">
+<button onclick="changeVideo(-1)" type="button">← Previous Video</button>
+<span class="slide-count" id="videoCount">1 / 6</span>
+<button onclick="changeVideo(1)" type="button">Next Video →</button>
+</div></div>
 
+<p class="step-note">Itni cute pictures dekh kar ab attitude kam karna. 😭💗</p>
+<div class="step-nav"><button class="btn" onclick="goToStep(3)">Last surprise kholo 🎁</button></div>
+</section>
+<section class="step-section" id="last-step">
+<div class="step-count">Step 3 of 3 · Final level unlocked 🏆</div>
+<div class="surprise">
+<h2 class="section-title">One last surprise 🎁</h2>
+<p class="sub">Because one birthday wish is never enough!</p>
+<button class="btn" onclick="revealSecret()">Tap for a little more love 💗</button>
+<div id="secret">
+<h2 style="color:var(--pink)">6 Years &amp; Forever to Go! 🥹❤️</h2>
+<p>Yar abhi to bohat sari memories banana baqi hn. Hamesha meri aisi hi pagal friend rehna. Love you loads! 🎂💝</p>
+<div style="font-size:38px;margin-top:12px">🎉🎂💗🥰🎈</div>
+</div>
+</div>
+</section>
+<p class="step-note">P.S. Website khatam ho sakti hai, meri tang karna nahi. 😂❤️</p>
+<footer>Made with love, just for Yara 💗<br/>Six years of friendship and counting...</footer>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<button aria-label="Close" class="close">×</button>
+<img alt="Memory photo" id="lightbox-img"/>
+</div>
 <script>
 const stepIds = ['message','memories','last-step'];
 function goToStep(number){
@@ -273,9 +258,10 @@ function goToStep(number){
 function filterCards(group,button){
   document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
   button.classList.add('active');
-  document.querySelectorAll('.memory-card').forEach(card=>{
+  document.querySelectorAll('#photoGallery .memory-card, #videoGallery .memory-card').forEach(card=>{
     card.classList.toggle('hidden',group!=='All' && card.dataset.group!==group);
   });
+  refreshSlidesAfterFilter();
 }
 function revealSecret(){
   document.getElementById('secret').style.display='block';
@@ -310,65 +296,63 @@ setInterval(()=>{
   setTimeout(()=>el.remove(),6500);
 },1100);
 
-// Photo memories appear one by one.
-let photoIndex = 0;
-let videoIndex = 0;
-let photoCards = [];
-let videoCards = [];
+// Photos and videos each have their own one-at-a-time slideshow.
+let photoIndex=0, videoIndex=0, photoCards=[], videoCards=[];
+function visibleCards(selector){return Array.from(document.querySelectorAll(selector)).filter(card=>!card.classList.contains('hidden'));}
 function showPhoto(index){
-  if(!photoCards.length) return;
-  photoIndex = (index + photoCards.length) % photoCards.length;
+  photoCards=visibleCards('#photoGallery .memory-card');
+  if(!photoCards.length){document.getElementById('photoCount').textContent='0 / 0';return;}
+  photoIndex=(index+photoCards.length)%photoCards.length;
   photoCards.forEach((card,i)=>card.classList.toggle('active-memory',i===photoIndex));
-  const count=document.getElementById('photoCount');
-  if(count) count.textContent=(photoIndex+1)+' / '+photoCards.length;
+  document.getElementById('photoCount').textContent=(photoIndex+1)+' / '+photoCards.length;
 }
 function changePhoto(step){showPhoto(photoIndex+step);}
 function showVideo(index){
-  if(!videoCards.length) return;
-  videoCards.forEach((card,i)=>{
-    const active=i===index;
-    card.classList.toggle('active-video',active);
-    const v=card.querySelector('video');
-    if(!active && v){v.pause();v.currentTime=0;}
-  });
+  videoCards=visibleCards('#videoGallery .video-card');
+  if(!videoCards.length){document.getElementById('videoCount').textContent='0 / 0';return;}
   videoIndex=(index+videoCards.length)%videoCards.length;
-  const count=document.getElementById('videoCount');
-  if(count) count.textContent=(videoIndex+1)+' / '+videoCards.length;
+  videoCards.forEach((card,i)=>{
+    const active=i===videoIndex; card.classList.toggle('active-video',active);
+    const v=card.querySelector('video'); if(!active && v){v.pause();v.currentTime=0;}
+  });
+  document.getElementById('videoCount').textContent=(videoIndex+1)+' / '+videoCards.length;
 }
 function changeVideo(step){showVideo(videoIndex+step);}
+function refreshSlidesAfterFilter(){showPhoto(0);showVideo(0);}
 
-// Try autoplay immediately. If the browser blocks sound autoplay, start it on the
-// visitor's first interaction anywhere on the page (no separate music button).
+// Browsers block sound autoplay until a real visitor gesture. The first click
+// anywhere (especially the big Start button) starts the music without a music button.
 const birthdayMusic=document.getElementById('birthdayMusic');
-let musicActivated=false;
+let musicStarted=false;
 async function startBirthdayMusic(){
-  if(!birthdayMusic) return;
-  try{await birthdayMusic.play();musicActivated=true;}
-  catch(e){/* Browser will allow playback after a user interaction. */}
+  if(!birthdayMusic || musicStarted) return;
+  try{await birthdayMusic.play();musicStarted=true;}
+  catch(error){musicStarted=false;}
 }
 function pauseBirthdayMusic(){if(birthdayMusic && !birthdayMusic.paused) birthdayMusic.pause();}
-function tryStartAfterInteraction(event){
-  if(event && event.target && event.target.closest && event.target.closest('video')) return;
-  if(musicActivated) return;
-  const videoPlaying=Array.from(document.querySelectorAll('.video-card video')).some(v=>!v.paused && !v.ended);
-  if(!videoPlaying) startBirthdayMusic();
-  if(musicActivated){document.removeEventListener('pointerdown',tryStartAfterInteraction);document.removeEventListener('keydown',tryStartAfterInteraction);}
+function resumeBirthdayMusicIfNoVideo(){
+  const playing=Array.from(document.querySelectorAll('#videoGallery video')).some(v=>!v.paused && !v.ended);
+  if(musicStarted && !playing) startBirthdayMusic();
 }
+// Attempt autoplay, then retry directly from the first genuine click/tap/key.
 startBirthdayMusic();
-document.addEventListener('pointerdown',tryStartAfterInteraction);
-document.addEventListener('keydown',tryStartAfterInteraction);
-// Pause background music while a memory video plays; resume it after the video stops.
-document.querySelectorAll('.video-card video').forEach(video=>{
+function firstGestureToStartMusic(event){
+  if(event && event.target && event.target.closest && event.target.closest('video')) return;
+  startBirthdayMusic();
+  if(musicStarted){document.removeEventListener('pointerdown',firstGestureToStartMusic,true);document.removeEventListener('keydown',firstGestureToStartMusic,true);}
+}
+document.addEventListener('pointerdown',firstGestureToStartMusic,true);
+document.addEventListener('keydown',firstGestureToStartMusic,true);
+// Video audio takes priority while a video is playing.
+document.querySelectorAll('#videoGallery video').forEach(video=>{
   video.addEventListener('play',pauseBirthdayMusic);
-  video.addEventListener('pause',()=>{if(musicActivated) startBirthdayMusic();});
-  video.addEventListener('ended',()=>{if(musicActivated) startBirthdayMusic();});
+  video.addEventListener('pause',resumeBirthdayMusicIfNoVideo);
+  video.addEventListener('ended',resumeBirthdayMusicIfNoVideo);
 });
 document.addEventListener('DOMContentLoaded',()=>{
-  photoCards=Array.from(document.querySelectorAll('.gallery .memory-card'));
-  videoCards=Array.from(document.querySelectorAll('.video-card'));
-  // Keep existing filters working, but show only one visible card in each sequence.
-  showPhoto(0);
-  showVideo(0);
+  photoCards=visibleCards('#photoGallery .memory-card');
+  videoCards=visibleCards('#videoGallery .video-card');
+  showPhoto(0); showVideo(0);
 });
 
 </script>
