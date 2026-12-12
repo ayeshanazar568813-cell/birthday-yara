@@ -71,8 +71,7 @@ footer{text-align:center;padding:35px 15px 50px;font:14px Arial,sans-serif;color
 </style>
 </head>
 <body>
-<audio id="birthdayMusic" src="media/birthday-music.mp3" loop preload="auto"></audio>
-<div class="music-dock"><button class="music-toggle" id="musicToggle" type="button">🎵 Play Birthday Music</button></div>
+<audio id="birthdayMusic" src="media/birthday-music.mp3" loop preload="auto" autoplay></audio>
 
 <header class="hero">
   <div class="tag">A little website made with lots of love</div>
@@ -338,27 +337,31 @@ function showVideo(index){
 }
 function changeVideo(step){showVideo(videoIndex+step);}
 
-// Browser autoplay rules require a tap; music starts after the visitor presses the music button.
+// Try autoplay immediately. If the browser blocks sound autoplay, start it on the
+// visitor's first interaction anywhere on the page (no separate music button).
 const birthdayMusic=document.getElementById('birthdayMusic');
-const musicToggle=document.getElementById('musicToggle');
-let musicWanted=true;
+let musicActivated=false;
 async function startBirthdayMusic(){
   if(!birthdayMusic) return;
-  try{await birthdayMusic.play();musicToggle.textContent='🔊 Music On';}
-  catch(e){musicToggle.textContent='🎵 Tap to Play Music';}
+  try{await birthdayMusic.play();musicActivated=true;}
+  catch(e){/* Browser will allow playback after a user interaction. */}
 }
 function pauseBirthdayMusic(){if(birthdayMusic && !birthdayMusic.paused) birthdayMusic.pause();}
-if(musicToggle){
-  musicToggle.addEventListener('click',async()=>{
-    if(birthdayMusic.paused){musicWanted=true;await startBirthdayMusic();}
-    else{musicWanted=false;pauseBirthdayMusic();musicToggle.textContent='🔇 Music Off';}
-  });
+function tryStartAfterInteraction(event){
+  if(event && event.target && event.target.closest && event.target.closest('video')) return;
+  if(musicActivated) return;
+  const videoPlaying=Array.from(document.querySelectorAll('.video-card video')).some(v=>!v.paused && !v.ended);
+  if(!videoPlaying) startBirthdayMusic();
+  if(musicActivated){document.removeEventListener('pointerdown',tryStartAfterInteraction);document.removeEventListener('keydown',tryStartAfterInteraction);}
 }
-// Whenever any memory video starts, pause background music. Resume it when video pauses or ends.
+startBirthdayMusic();
+document.addEventListener('pointerdown',tryStartAfterInteraction);
+document.addEventListener('keydown',tryStartAfterInteraction);
+// Pause background music while a memory video plays; resume it after the video stops.
 document.querySelectorAll('.video-card video').forEach(video=>{
   video.addEventListener('play',pauseBirthdayMusic);
-  video.addEventListener('pause',()=>{if(musicWanted) startBirthdayMusic();});
-  video.addEventListener('ended',()=>{if(musicWanted) startBirthdayMusic();});
+  video.addEventListener('pause',()=>{if(musicActivated) startBirthdayMusic();});
+  video.addEventListener('ended',()=>{if(musicActivated) startBirthdayMusic();});
 });
 document.addEventListener('DOMContentLoaded',()=>{
   photoCards=Array.from(document.querySelectorAll('.gallery .memory-card'));
