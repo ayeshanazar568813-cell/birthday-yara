@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy Birthday Yara 💗</title>
+<style>
+:root{--pink:#e94f89;--deep:#8b3158;--cream:#fff8fb;--rose:#ffd8e7;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--deep);background:linear-gradient(145deg,#fff0f5,#ffe0ec 48%,#fff8fb);overflow-x:hidden}
+button{font:inherit}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px;position:relative;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ffc1d8;filter:blur(55px);opacity:.55;z-index:-1}
+.hero:before{top:5%;left:-100px}.hero:after{bottom:4%;right:-100px;background:#e8c5ff}
+.tag{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#b14b75}
+h1{font-size:clamp(42px,9vw,86px);line-height:1.05;margin:18px 0;color:var(--pink);text-shadow:0 5px 22px #ef9fbd55}
+.hero p{font:18px/1.7 Arial,sans-serif;max-width:570px;margin:0 auto 18px}
+.cake{font-size:clamp(75px,15vw,130px);filter:drop-shadow(0 12px 12px #d85b8950);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.btn{border:0;border-radius:999px;background:var(--pink);color:white;padding:14px 25px;cursor:pointer;box-shadow:0 8px 20px #e94f8940;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:#d83c78}
+section{padding:65px 18px;max-width:1050px;margin:auto}
+.section-title{text-align:center;font-size:clamp(30px,5vw,44px);margin:0 0 12px;color:var(--pink)}
+.sub{text-align:center;font:15px/1.7 Arial,sans-serif;margin:0 auto 30px;max-width:650px}
+.note{background:#ffffffc9;border:1px solid #fff;border-radius:26px;padding:28px;box-shadow:0 12px 35px #a8436b18;max-width:800px;margin:auto;font:17px/1.9 Arial,sans-serif;white-space:pre-line}
+.note strong{color:var(--pink)}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:25px 0}
+.filters button{border:1px solid #f0a5c1;background:#fff8fb;color:var(--deep);padding:10px 17px;border-radius:30px;cursor:pointer}
+.filters button.active{background:var(--pink);color:white;border-color:var(--pink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.memory-card{background:#fff;border:7px solid white;border-radius:17px;box-shadow:0 9px 25px #a8436b20;padding:0 0 12px;overflow:hidden;transform:rotate(var(--tilt,0deg));transition:.25s}
+.memory-card:nth-child(3n){--tilt:1deg}.memory-card:nth-child(3n+1){--tilt:-1deg}
+.memory-card:hover{transform:translateY(-5px) rotate(0)}
+.memory-card img,.memory-card video{display:block;width:100%;height:260px;object-fit:cover;background:#f9dce8;cursor:pointer}
+.memory-card p{font:14px Arial,sans-serif;text-align:center;margin:12px 6px 2px}
+.hidden{display:none!important}
+.step-section{display:none;animation:appear .8s ease both}
+.step-section.current{display:block}
+.step-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px auto}
+.step-note{font:15px/1.9 Arial,sans-serif;color:#9b4268;text-align:center;margin:12px auto}
+.line-list p{margin:0 0 12px;padding:10px 12px;background:#fff7fa;border-radius:12px}
+.step-count{font:12px Arial,sans-serif;letter-spacing:2px;color:#b14b75;text-transform:uppercase;margin-bottom:12px}
+.surprise{text-align:center;background:linear-gradient(135deg,#fff,#ffe5ef);border-radius:28px;padding:35px 22px;box-shadow:0 12px 35px #a8436b18}
+#secret{display:none;margin:25px auto 0;max-width:650px;font:18px/1.8 Arial,sans-serif;animation:appear .8s}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:35px 15px 50px;font:14px Arial,sans-serif;color:#a44a70}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:float 6s linear forwards}
+@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.lightbox{display:none;position:fixed;inset:0;background:#230d1bdc;z-index:10;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex}.lightbox img{max-width:95vw;max-height:90vh;border-radius:12px}.close{position:absolute;top:18px;right:22px;color:white;background:none;border:0;font-size:35px;cursor:pointer}
+@media(max-width:600px){section{padding:48px 15px}.note{padding:20px;font-size:15px}.memory-card img,.memory-card video{height:230px}}
+
+/* One-at-a-time memory and video experience */
+.gallery{display:flex;justify-content:center;align-items:center;min-height:340px}
+.gallery .memory-card{display:none;width:min(100%,520px);margin:0 auto}
+.gallery .memory-card.active-memory{display:block;animation:memoryIn .45s ease}
+.gallery .memory-card img{height:min(62vh,520px);object-fit:contain;border-radius:20px;background:#f8dce8}
+.slideshow-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px auto 28px;flex-wrap:wrap}
+.slideshow-controls button,.music-toggle{border:0;border-radius:999px;background:#e94f89;color:#fff;padding:12px 20px;cursor:pointer;box-shadow:0 5px 16px #e94f8940}
+.slide-count{font:14px Arial,sans-serif;color:#8b3158}
+.video-card{display:none!important;width:min(100%,620px);margin:0 auto}
+.video-card.active-video{display:block!important;animation:memoryIn .45s ease}
+.video-card video{width:100%;max-height:62vh;border-radius:20px;background:#170b12}
+.video-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:16px auto 28px;flex-wrap:wrap}
+.music-dock{position:fixed;right:14px;bottom:14px;z-index:50}
+.music-toggle{font:14px Arial,sans-serif}
+@keyframes memoryIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+</head>
+<body>
+<audio id="birthdayMusic" src="media/birthday-music.wav" loop preload="auto"></audio>
+<div class="music-dock"><button class="music-toggle" id="musicToggle" type="button">🎵 Play Birthday Music</button></div>
+
+<header class="hero">
+  <div class="tag">A little website made with lots of love</div>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday<br>Yara! 💗</h1>
+  <p>To my favourite person, my pagal friend, and a part of my best memories. Today is all about you! 🥹</p>
+  <button class="btn" onclick="goToStep(1)">Start the birthday madness 😂💌</button>
+  <div style="font-size:30px;margin-top:25px">🎈 ✨ 💝 ✨ 🎈</div>
+</header>
+
+<section id="message" class="step-section">
+  <div class="step-count">Step 1 of 3 · Emotional damage incoming 😂</div><h2 class="section-title">A little message for you 💌</h2>
+  <p class="sub">Six years of friendship, countless memories and still so much more to come.</p>
+  <div class="note line-list">
+<strong>Happy Birthday Yaraaaa 🎉🎉🎂🎂💝💝❤️❤️</strong>
+
+Yar Allah tumhary naseeb bohat achy kry, tumhari life ma hamesha khushiyan hon, jo jo tum chahti ho Allah tumhyn us sa b zyada dy aur tum hamesha aisy hi hansti muskurati rho. Ameen ❤️🥹🤲🏻✨
+
+Yar pta hi nhi chala k itna time kasy guzar gya, 6 years ho gy hn humari dosti ko aur abhi tk hum dono ik dosry ko jhel rhy hn. 😂😭❤️ Sach ma kabhi kabhi sochti hon k tum na meri itni sari baty sun kar abhi tk block ku nhi kia mujhy. 🤣🤣💗
+
+Thank you yar har situation ma sath deny k lia, meri fazool ki baty sun'ny k lia, meri pagalpan ko bardasht krny k lia aur har choti bari bat ma mera sath dene k lia. ❤️🫂🥹💕
+
+Bas meri dua hai k tumhari life ma kabhi koi aisa din na aye jahan tum udas ho, tumhari sari problems khatam hon aur tum hamesha khush rho. 🥰✨ Aur han meri life sa to ab tumhara picha chotny wala nhi, abhi to bohat tang krna hai tumhy. 😂😂💗
+
+Once again bara wala Happy Birthday meri Yaraaaa 🎂🎂🎂🎉🎉🎈🎈💝❤️❤️ Allah tumhy hamesha apni hifazat ma rakhy aur tumhari life ko bohat beautiful bna dy. 🤲🏻💖✨
+
+Aur han thank you so much meri life ma itni achi friend ban kar rehny k lia. 🥹❤️ Baqi sari baty rat ko ghr aa kar hongi, abhi k lia itna hi kafi hai. 😂😭❤️❤️
+
+Love you yarrr, stay blessed and happy always. 🥰🫂💗🎂🎉💝
+  </div>
+  <div class="slideshow-controls" id="photoControls">
+    <button type="button" onclick="changePhoto(-1)">← Previous</button>
+    <span class="slide-count" id="photoCount">1 / 16</span>
+    <button type="button" onclick="changePhoto(1)">Next →</button>
+  </div>
+  <p class="step-note">Abhi rona allowed hai, lekin makeup kharab na karna. 😂</p>
+  <div class="step-nav"><button class="btn" onclick="goToStep(2)">Next: Memories dekho 📸</button></div>
+</section>
+
+<section id="memories" class="step-section">
+  <div class="step-count">Step 2 of 3 · Evidence of our pagalpan 🤣</div><h2 class="section-title">Our Memory Lane 📸</h2>
+  <p class="sub">From little Yara's childhood to all the moments worth keeping forever. Every picture and clip is a little memory. 💗</p>
+  <div class="filters">
+    <button class="active" onclick="filterCards('All',this)">All Memories</button>
+    <button onclick="filterCards('Childhood',this)">Childhood 🎀</button>
+    <button onclick="filterCards('Yara',this)">Yara 💕</button>
+    <button onclick="filterCards('Together',this)">Us Together 🫶</button>
+  </div>
+  <div class="gallery">
+    <article class="memory-card" data-group="Childhood">
+      <img src="media/childhood-01.jpeg" alt="Little Yara 🥹" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Little Yara 🥹</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-03.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-04.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-05.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-06.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-07.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-08.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-09.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-10.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Yara">
+      <img src="media/solo-11.jpeg" alt="Yara's lovely moments ✨" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Yara's lovely moments ✨</p>
+    </article>
+<article class="memory-card" data-group="Together">
+      <img src="media/together-01.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Our friendship memories 💗</p>
+    </article>
+<article class="memory-card" data-group="Together">
+      <img src="media/together-02.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Our friendship memories 💗</p>
+    </article>
+<article class="memory-card" data-group="Together">
+      <img src="media/together-03.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Our friendship memories 💗</p>
+    </article>
+<article class="memory-card" data-group="Together">
+      <img src="media/together-04.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Our friendship memories 💗</p>
+    </article>
+<article class="memory-card" data-group="Together">
+      <img src="media/together-05.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Our friendship memories 💗</p>
+    </article>
+<article class="memory-card" data-group="Together">
+      <img src="media/together-06.jpeg" alt="Our friendship memories 💗" loading="lazy" onclick="openLightbox(this.src)">
+      <p>Our friendship memories 💗</p>
+    </article>
+<article class="memory-card video-card" data-group="Yara">
+      <video controls preload="metadata" playsinline>
+        <source src="media/solo-video-01.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p>A little memory to replay 💕</p>
+    </article>
+<article class="memory-card video-card" data-group="Yara">
+      <video controls preload="metadata" playsinline>
+        <source src="media/solo-video-02.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p>A little memory to replay 💕</p>
+    </article>
+<article class="memory-card video-card" data-group="Yara">
+      <video controls preload="metadata" playsinline>
+        <source src="media/solo-video-03.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p>A little memory to replay 💕</p>
+    </article>
+<article class="memory-card video-card" data-group="Yara">
+      <video controls preload="metadata" playsinline>
+        <source src="media/solo-video-04.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p>A little memory to replay 💕</p>
+    </article>
+<article class="memory-card video-card" data-group="Together">
+      <video controls preload="metadata" playsinline>
+        <source src="media/together-video-01.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p>Our special moments 🎥</p>
+    </article>
+<article class="memory-card video-card" data-group="Together">
+      <video controls preload="metadata" playsinline>
+        <source src="media/together-video-02.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p>Our special moments 🎥</p>
+    </article>
+  </div>
+  <div class="video-controls" id="videoControls">
+    <button type="button" onclick="changeVideo(-1)">← Previous Video</button>
+    <span class="slide-count" id="videoCount">1 / 6</span>
+    <button type="button" onclick="changeVideo(1)">Next Video →</button>
+  </div>
+  <p class="step-note">Itni cute pictures dekh kar ab attitude kam karna. 😭💗</p>
+  <div class="step-nav"><button class="btn" onclick="goToStep(3)">Last surprise kholo 🎁</button></div>
+</section>
+
+<section class="step-section" id="last-step">
+  <div class="step-count">Step 3 of 3 · Final level unlocked 🏆</div>
+  <div class="surprise">
+    <h2 class="section-title">One last surprise 🎁</h2>
+    <p class="sub">Because one birthday wish is never enough!</p>
+    <button class="btn" onclick="revealSecret()">Tap for a little more love 💗</button>
+    <div id="secret">
+      <h2 style="color:var(--pink)">6 Years & Forever to Go! 🥹❤️</h2>
+      <p>Yar abhi to bohat sari memories banana baqi hn. Hamesha meri aisi hi pagal friend rehna. Love you loads! 🎂💝</p>
+      <div style="font-size:38px;margin-top:12px">🎉🎂💗🥰🎈</div>
+    </div>
+  </div>
+</section>
+
+<p class="step-note">P.S. Website khatam ho sakti hai, meri tang karna nahi. 😂❤️</p>
+<footer>Made with love, just for Yara 💗<br>Six years of friendship and counting...</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" alt="Memory photo">
+</div>
+
+<script>
+const stepIds = ['message','memories','last-step'];
+function goToStep(number){
+  stepIds.forEach((id,index)=>{
+    const section=document.getElementById(id);
+    if(section) section.classList.toggle('current', index===number-1);
+  });
+  const target=document.getElementById(stepIds[number-1]);
+  if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  celebrate();
+}
+function filterCards(group,button){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.memory-card').forEach(card=>{
+    card.classList.toggle('hidden',group!=='All' && card.dataset.group!==group);
+  });
+}
+function revealSecret(){
+  document.getElementById('secret').style.display='block';
+  celebrate();
+}
+function openLightbox(src){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('show');
+}
+function celebrate(){
+  const emojis=['💗','💖','💕','🎉','✨','💝','🎂'];
+  for(let i=0;i<45;i++){
+    const el=document.createElement('span');
+    el.className='heart';
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(16+Math.random()*23)+'px';
+    el.style.animationDuration=(3+Math.random()*4)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7500);
+  }
+}
+setInterval(()=>{
+  const el=document.createElement('span');
+  el.className='heart';el.textContent='💗';
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize='20px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6500);
+},1100);
+
+// Photo memories appear one by one.
+let photoIndex = 0;
+let videoIndex = 0;
+let photoCards = [];
+let videoCards = [];
+function showPhoto(index){
+  if(!photoCards.length) return;
+  photoIndex = (index + photoCards.length) % photoCards.length;
+  photoCards.forEach((card,i)=>card.classList.toggle('active-memory',i===photoIndex));
+  const count=document.getElementById('photoCount');
+  if(count) count.textContent=(photoIndex+1)+' / '+photoCards.length;
+}
+function changePhoto(step){showPhoto(photoIndex+step);}
+function showVideo(index){
+  if(!videoCards.length) return;
+  videoCards.forEach((card,i)=>{
+    const active=i===index;
+    card.classList.toggle('active-video',active);
+    const v=card.querySelector('video');
+    if(!active && v){v.pause();v.currentTime=0;}
+  });
+  videoIndex=(index+videoCards.length)%videoCards.length;
+  const count=document.getElementById('videoCount');
+  if(count) count.textContent=(videoIndex+1)+' / '+videoCards.length;
+}
+function changeVideo(step){showVideo(videoIndex+step);}
+
+// Browser autoplay rules require a tap; music starts after the visitor presses the music button.
+const birthdayMusic=document.getElementById('birthdayMusic');
+const musicToggle=document.getElementById('musicToggle');
+let musicWanted=true;
+async function startBirthdayMusic(){
+  if(!birthdayMusic) return;
+  try{await birthdayMusic.play();musicToggle.textContent='🔊 Music On';}
+  catch(e){musicToggle.textContent='🎵 Tap to Play Music';}
+}
+function pauseBirthdayMusic(){if(birthdayMusic && !birthdayMusic.paused) birthdayMusic.pause();}
+if(musicToggle){
+  musicToggle.addEventListener('click',async()=>{
+    if(birthdayMusic.paused){musicWanted=true;await startBirthdayMusic();}
+    else{musicWanted=false;pauseBirthdayMusic();musicToggle.textContent='🔇 Music Off';}
+  });
+}
+// Whenever any memory video starts, pause background music. Resume it when video pauses or ends.
+document.querySelectorAll('.video-card video').forEach(video=>{
+  video.addEventListener('play',pauseBirthdayMusic);
+  video.addEventListener('pause',()=>{if(musicWanted) startBirthdayMusic();});
+  video.addEventListener('ended',()=>{if(musicWanted) startBirthdayMusic();});
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  photoCards=Array.from(document.querySelectorAll('.gallery .memory-card'));
+  videoCards=Array.from(document.querySelectorAll('.video-card'));
+  // Keep existing filters working, but show only one visible card in each sequence.
+  showPhoto(0);
+  showVideo(0);
+});
+
+</script>
+</body>
+</html>
